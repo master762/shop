@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.shoe.shop.controller.ProductsController">
+
+    <top>
+        <HBox spacing="15" styleClass="top-panel">
+            <Label fx:id="welcomeLabel" text="Добро пожаловать!"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="ordersButton" text="Заказы" onAction="#handleViewOrders"
+                    visible="false" managed="false"/>
+            <Button text="Выход" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <HBox fx:id="filterPanel" spacing="10" visible="false" managed="false">
+                <Label text="Поиск:"/>
+                <TextField fx:id="searchField" promptText="Введите название" prefWidth="200"/>
+                <Label text="Категория:"/>
+                <ComboBox fx:id="categoryCombo" prefWidth="150"/>
+                <Button text="Сбросить фильтры" onAction="#handleResetFilters"/>
+            </HBox>
+
+            <TableView fx:id="productsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="articleColumn" text="Артикул" prefWidth="100"/>
+                    <TableColumn fx:id="nameColumn" text="Название" prefWidth="200"/>
+                    <TableColumn fx:id="categoryColumn" text="Категория" prefWidth="120"/>
+                    <TableColumn fx:id="priceColumn" text="Цена" prefWidth="100"/>
+                    <TableColumn fx:id="discountColumn" text="Скидка, %" prefWidth="100"/>
+                    <TableColumn fx:id="finalPriceColumn" text="Цена со скидкой" prefWidth="130"/>
+                    <TableColumn fx:id="quantityColumn" text="Количество" prefWidth="100"/>
+                    <TableColumn fx:id="manufacturerColumn" text="Производитель" prefWidth="150"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="10">
+                <Label fx:id="countLabel" text="Показано: 0 из 0"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="roleLabel" text="Роль: Гость"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox fx:id="adminPanel" spacing="10" styleClass="admin-panel"
+              visible="false" managed="false">
+            <Button text="Добавить товар" onAction="#handleAddProduct" styleClass="accent-button"/>
+            <Button fx:id="editButton" text="Редактировать" onAction="#handleEditProduct" disable="true"/>
+            <Button fx:id="deleteButton" text="Удалить" onAction="#handleDeleteProduct" disable="true"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

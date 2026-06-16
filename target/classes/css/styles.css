@@ -1,0 +1,44 @@
+/* Минимальные стили по ТЗ */
+
+.root {
+    -fx-font-family: "Times New Roman";
+    -fx-font-size: 14px;
+    -fx-background-color: #FFFFFF;
+}
+
+.button {
+    -fx-font-family: "Times New Roman";
+    -fx-font-size: 14px;
+}
+
+.label {
+    -fx-font-family: "Times New Roman";
+}
+
+.table-view .column-header {
+    -fx-background-color: #7FFF00;
+}
+
+.title-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.top-panel {
+    -fx-background-color: #7FFF00;
+    -fx-padding: 10px;
+}
+
+.admin-panel {
+    -fx-background-color: #00FA9A;
+    -fx-padding: 10px;
+}
+
+.accent-button {
+    -fx-background-color: #00FA9A;
+    -fx-font-weight: bold;
+}
+
+.error-label {
+    -fx-text-fill: red;
+}

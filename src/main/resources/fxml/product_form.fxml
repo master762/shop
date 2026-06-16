@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.shoe.shop.controller.ProductFormController"
+      spacing="10" style="-fx-padding: 20;">
+
+    <Label text="Добавление товара" styleClass="title-label"/>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Артикул*:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="articleField" promptText="SH001"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="300"/>
+
+        <Label text="Название*:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="nameField" promptText="Кроссовки Nike"
+                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Категория*:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="categoryCombo" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                  prefWidth="300" editable="true"/>
+
+        <Label text="Цена*:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="priceField" promptText="1000.00"
+                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Скидка (%):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="discountField" promptText="0"
+                   GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Количество*:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="quantityField" promptText="10"
+                   GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Производитель:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <TextField fx:id="manufacturerField" promptText="Nike"
+                   GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+        <Label text="Описание:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <TextArea fx:id="descriptionArea" promptText="Описание товара"
+                  GridPane.rowIndex="7" GridPane.columnIndex="1" prefRowCount="3"/>
+    </GridPane>
+
+    <Label fx:id="errorLabel" styleClass="error-label"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Сохранить" onAction="#handleSave" styleClass="accent-button"/>
+        <Button text="Отмена" onAction="#handleCancel"/>
+    </HBox>
+
+</VBox>

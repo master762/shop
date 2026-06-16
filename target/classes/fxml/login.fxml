@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.shoe.shop.controller.LoginController"
+      spacing="15" alignment="CENTER">
+
+    <padding>
+        <Insets top="30" right="50" bottom="30" left="50"/>
+    </padding>
+
+    <ImageView fitWidth="200" preserveRatio="true">
+        <image>
+            <Image url="@/images/logo.png"/>
+        </image>
+    </ImageView>
+
+    <Label text="Магазин обуви" styleClass="title-label"/>
+    <Label text="Вход в систему" style="-fx-font-size: 14px;"/>
+
+    <Label text="Логин:"/>
+    <TextField fx:id="loginField" promptText="Введите логин" prefWidth="300"/>
+
+    <Label text="Пароль:"/>
+    <PasswordField fx:id="passwordField" promptText="Введите пароль" prefWidth="300"/>
+
+    <Button text="Войти" onAction="#handleLogin"
+            styleClass="accent-button" prefWidth="300"/>
+    <Button text="Войти как гость" onAction="#handleGuestLogin" prefWidth="300"/>
+
+    <Label fx:id="messageLabel" styleClass="error-label"/>
+
+</VBox>

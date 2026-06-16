@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.shoe.shop.controller.OrdersController">
+
+    <top>
+        <HBox spacing="15" styleClass="top-panel">
+            <Label text="Заказы" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Назад к товарам" onAction="#handleBackToProducts"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label text="Список заказов" style="-fx-font-size: 14px;"/>
+
+            <TableView fx:id="ordersTable" VBox.vgrow="ALWAYS" prefHeight="200">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="№" prefWidth="50"/>
+                    <TableColumn fx:id="dateColumn" text="Дата" prefWidth="120"/>
+                    <TableColumn fx:id="customerColumn" text="Клиент" prefWidth="200"/>
+                    <TableColumn fx:id="statusColumn" text="Статус" prefWidth="120"/>
+                    <TableColumn fx:id="totalColumn" text="Сумма" prefWidth="100"/>
+                </columns>
+            </TableView>
+
+            <Label text="Товары в заказе:" style="-fx-font-size: 14px;"/>
+
+            <TableView fx:id="itemsTable" VBox.vgrow="ALWAYS" prefHeight="200">
+                <columns>
+                    <TableColumn fx:id="productNameColumn" text="Товар" prefWidth="300"/>
+                    <TableColumn fx:id="quantityColumn" text="Количество" prefWidth="100"/>
+                    <TableColumn fx:id="priceColumn" text="Цена" prefWidth="100"/>
+                    <TableColumn fx:id="subtotalColumn" text="Сумма" prefWidth="100"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="countLabel" text="Всего заказов: 0"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox fx:id="adminPanel" spacing="10" styleClass="admin-panel"
+              visible="false" managed="false">
+            <Button text="Добавить заказ" onAction="#handleAddOrder"/>
+            <Button fx:id="editButton" text="Редактировать заказ" onAction="#handleEditOrder" disable="true"/>
+            <Button fx:id="deleteButton" text="Удалить заказ" onAction="#handleDeleteOrder" disable="true"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
